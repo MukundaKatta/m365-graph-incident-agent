@@ -1,0 +1,153 @@
+{
+  "people": [
+    {"id": "u1", "name": "Alice Nakamura", "email": "alice@contoso.com", "title": "Payments TL", "team": "payments"},
+    {"id": "u2", "name": "Bob Lin", "email": "bob@contoso.com", "title": "Payments SRE", "team": "payments"},
+    {"id": "u3", "name": "Carol Rivera", "email": "carol@contoso.com", "title": "Data Platform Lead", "team": "data-platform"},
+    {"id": "u4", "name": "Dave Olsen", "email": "dave@contoso.com", "title": "Data Engineer", "team": "data-platform"},
+    {"id": "u5", "name": "Eva Mensah", "email": "eva@contoso.com", "title": "Incident Commander", "team": "sre"},
+    {"id": "u6", "name": "Frank Ortega", "email": "frank@contoso.com", "title": "Platform SRE", "team": "sre"},
+    {"id": "u7", "name": "Grace Park", "email": "grace@contoso.com", "title": "Checkout PM", "team": "checkout"},
+    {"id": "u8", "name": "Henry Wu", "email": "henry@contoso.com", "title": "Checkout Eng", "team": "checkout"},
+    {"id": "u9", "name": "Iris Vega", "email": "iris@contoso.com", "title": "Search Eng", "team": "search"},
+    {"id": "u10", "name": "Jin Park", "email": "jin@contoso.com", "title": "Auth TL", "team": "auth"}
+  ],
+  "channels": [
+    {
+      "id": "c1",
+      "name": "#payments-oncall",
+      "team": "payments",
+      "members": ["u1", "u2", "u5"],
+      "recent_messages": [
+        {"id": "m1", "from": "u2", "ts": "2026-05-20T14:02:00Z", "text": "Saw a spike in 502s on POST /charge around 13:50, checking gateway logs."},
+        {"id": "m2", "from": "u1", "ts": "2026-05-20T14:05:00Z", "text": "Payment service throwing PaymentGatewayTimeout, third time this month."},
+        {"id": "m3", "from": "u5", "ts": "2026-05-20T14:10:00Z", "text": "Following Payment 5xx runbook step 3, restarting upstream pool."},
+        {"id": "m4", "from": "u2", "ts": "2026-05-20T14:30:00Z", "text": "Pool size at 200, latency back to baseline. Watching for 30 min."}
+      ]
+    },
+    {
+      "id": "c2",
+      "name": "#data-quality",
+      "team": "data-platform",
+      "members": ["u3", "u4"],
+      "recent_messages": [
+        {"id": "m5", "from": "u4", "ts": "2026-05-19T09:15:00Z", "text": "ETL pipeline nightly_orders failed with SchemaMismatchError on column purchase_amount."},
+        {"id": "m6", "from": "u3", "ts": "2026-05-19T09:30:00Z", "text": "Upstream schema changed, rerunning with patched mapper."},
+        {"id": "m7", "from": "u4", "ts": "2026-05-19T10:45:00Z", "text": "Job green. Updated ETL recovery guide with the mapper patch link."}
+      ]
+    },
+    {
+      "id": "c3",
+      "name": "#sre-incidents",
+      "team": "sre",
+      "members": ["u5", "u6"],
+      "recent_messages": [
+        {"id": "m8", "from": "u5", "ts": "2026-05-18T22:00:00Z", "text": "INC-2041 closed. Payment service 5xx, root cause: connection pool exhaustion in upstream gateway."},
+        {"id": "m9", "from": "u6", "ts": "2026-05-18T22:15:00Z", "text": "Filing RCA. Added saturation alert on payment pool."}
+      ]
+    },
+    {
+      "id": "c4",
+      "name": "#checkout-bugs",
+      "team": "checkout",
+      "members": ["u7", "u8"],
+      "recent_messages": [
+        {"id": "m10", "from": "u8", "ts": "2026-05-21T10:00:00Z", "text": "Checkout flow drops at confirm step when payment endpoint times out. Adding retry."},
+        {"id": "m11", "from": "u7", "ts": "2026-05-21T10:20:00Z", "text": "Retry budget should match Payment service 5xx runbook. Linking docs."}
+      ]
+    },
+    {
+      "id": "c5",
+      "name": "#engineering-general",
+      "team": "all",
+      "members": ["u1", "u2", "u3", "u4", "u5", "u6", "u7", "u8", "u9", "u10"],
+      "recent_messages": [
+        {"id": "m12", "from": "u6", "ts": "2026-05-15T11:00:00Z", "text": "Friendly reminder: incident runbooks live in the SRE SharePoint site under Runbooks."},
+        {"id": "m13", "from": "u10", "ts": "2026-05-16T08:00:00Z", "text": "Auth service rolled out token cache, no incidents this week."}
+      ]
+    }
+  ],
+  "documents": [
+    {"id": "d1", "title": "Payment service 5xx runbook", "site": "SRE", "url": "https://contoso.sharepoint.com/sites/sre/Runbooks/payment-5xx.aspx", "tags": ["payment", "5xx", "runbook", "PaymentGatewayTimeout"], "summary": "Steps: 1) Check gateway health. 2) Inspect connection pool. 3) Restart upstream pool. 4) Escalate to Payments TL."},
+    {"id": "d2", "title": "RCA template", "site": "SRE", "url": "https://contoso.sharepoint.com/sites/sre/Templates/rca.aspx", "tags": ["rca", "template", "postmortem"], "summary": "Sections: Summary, Impact, Timeline, Root Cause, Action Items, Lessons."},
+    {"id": "d3", "title": "Data Platform ETL recovery guide", "site": "DataPlatform", "url": "https://contoso.sharepoint.com/sites/data/Runbooks/etl-recovery.aspx", "tags": ["etl", "recovery", "SchemaMismatchError", "data"], "summary": "How to recover failed nightly ETL jobs, including SchemaMismatchError handling."},
+    {"id": "d4", "title": "Checkout flow retry policy", "site": "Checkout", "url": "https://contoso.sharepoint.com/sites/checkout/Docs/retry.aspx", "tags": ["checkout", "retry", "payment"], "summary": "Defines retry budget and backoff for downstream payment calls."},
+    {"id": "d5", "title": "On call escalation matrix", "site": "SRE", "url": "https://contoso.sharepoint.com/sites/sre/Docs/escalation.aspx", "tags": ["oncall", "escalation", "rota"], "summary": "Who to page per service. Payments owner: Alice Nakamura."},
+    {"id": "d6", "title": "Service catalog: Payment service", "site": "Platform", "url": "https://contoso.sharepoint.com/sites/platform/Catalog/payment.aspx", "tags": ["payment", "catalog", "ownership"], "summary": "Payment service owned by Payments team. Upstream: stripe-gateway. Downstream: checkout."},
+    {"id": "d7", "title": "Service catalog: Checkout", "site": "Platform", "url": "https://contoso.sharepoint.com/sites/platform/Catalog/checkout.aspx", "tags": ["checkout", "catalog"], "summary": "Checkout service owned by Checkout team. Upstream: payment."},
+    {"id": "d8", "title": "Service catalog: Auth", "site": "Platform", "url": "https://contoso.sharepoint.com/sites/platform/Catalog/auth.aspx", "tags": ["auth", "catalog"], "summary": "Auth service owned by Auth team."},
+    {"id": "d9", "title": "Service catalog: Search", "site": "Platform", "url": "https://contoso.sharepoint.com/sites/platform/Catalog/search.aspx", "tags": ["search", "catalog"], "summary": "Search service owned by Search team."},
+    {"id": "d10", "title": "Auth service token expiry runbook", "site": "SRE", "url": "https://contoso.sharepoint.com/sites/sre/Runbooks/auth-token.aspx", "tags": ["auth", "token", "runbook"], "summary": "Token expiry remediation steps."},
+    {"id": "d11", "title": "Search service latency runbook", "site": "SRE", "url": "https://contoso.sharepoint.com/sites/sre/Runbooks/search-latency.aspx", "tags": ["search", "latency", "runbook"], "summary": "Triage steps for search p99 latency spikes."},
+    {"id": "d12", "title": "Stripe upstream outage playbook", "site": "SRE", "url": "https://contoso.sharepoint.com/sites/sre/Runbooks/stripe-outage.aspx", "tags": ["payment", "stripe", "upstream", "runbook"], "summary": "Failover and customer comms when Stripe is degraded."},
+    {"id": "d13", "title": "Connection pool tuning guide", "site": "Platform", "url": "https://contoso.sharepoint.com/sites/platform/Docs/pool-tuning.aspx", "tags": ["payment", "pool", "tuning", "PaymentGatewayTimeout"], "summary": "Sizing and saturation alerting for upstream HTTP pools."},
+    {"id": "d14", "title": "Incident severity matrix", "site": "SRE", "url": "https://contoso.sharepoint.com/sites/sre/Docs/severity.aspx", "tags": ["incident", "severity"], "summary": "SEV1/SEV2/SEV3 definitions and pager policy."},
+    {"id": "d15", "title": "Customer comms templates", "site": "SRE", "url": "https://contoso.sharepoint.com/sites/sre/Templates/comms.aspx", "tags": ["incident", "comms", "template"], "summary": "Status page and email templates."},
+    {"id": "d16", "title": "Postmortem index 2026", "site": "SRE", "url": "https://contoso.sharepoint.com/sites/sre/Index/postmortems-2026.aspx", "tags": ["rca", "postmortem", "index"], "summary": "Index of all 2026 postmortems."},
+    {"id": "d17", "title": "Data Platform schema change policy", "site": "DataPlatform", "url": "https://contoso.sharepoint.com/sites/data/Docs/schema-change.aspx", "tags": ["data", "schema", "policy", "SchemaMismatchError"], "summary": "How to announce upstream schema changes."},
+    {"id": "d18", "title": "Data Platform ETL ownership", "site": "DataPlatform", "url": "https://contoso.sharepoint.com/sites/data/Docs/ownership.aspx", "tags": ["data", "etl", "ownership"], "summary": "Owners per pipeline including nightly_orders (Carol Rivera)."},
+    {"id": "d19", "title": "Checkout funnel SLOs", "site": "Checkout", "url": "https://contoso.sharepoint.com/sites/checkout/Docs/slo.aspx", "tags": ["checkout", "slo"], "summary": "Conversion and latency SLOs."},
+    {"id": "d20", "title": "Mobile checkout fallback flow", "site": "Checkout", "url": "https://contoso.sharepoint.com/sites/checkout/Docs/mobile-fallback.aspx", "tags": ["checkout", "mobile", "fallback"], "summary": "Mobile fallback when payment is degraded."},
+    {"id": "d21", "title": "GDPR data deletion process", "site": "Legal", "url": "https://contoso.sharepoint.com/sites/legal/Docs/gdpr.aspx", "tags": ["gdpr", "data", "deletion"], "summary": "User data deletion process."},
+    {"id": "d22", "title": "PCI scope diagram", "site": "Legal", "url": "https://contoso.sharepoint.com/sites/legal/Docs/pci.aspx", "tags": ["payment", "pci", "compliance"], "summary": "Which services are in PCI scope."},
+    {"id": "d23", "title": "Oncall handoff template", "site": "SRE", "url": "https://contoso.sharepoint.com/sites/sre/Templates/handoff.aspx", "tags": ["oncall", "handoff", "template"], "summary": "Weekly handoff template."},
+    {"id": "d24", "title": "Logging conventions", "site": "Platform", "url": "https://contoso.sharepoint.com/sites/platform/Docs/logging.aspx", "tags": ["logging", "platform"], "summary": "Structured logging fields."},
+    {"id": "d25", "title": "Metrics dashboard index", "site": "Platform", "url": "https://contoso.sharepoint.com/sites/platform/Docs/dashboards.aspx", "tags": ["metrics", "dashboard"], "summary": "Links to all team dashboards."},
+    {"id": "d26", "title": "Payments dashboard", "site": "Platform", "url": "https://contoso.sharepoint.com/sites/platform/Dashboards/payments.aspx", "tags": ["payment", "dashboard"], "summary": "Payment service dashboard."},
+    {"id": "d27", "title": "Data Platform dashboard", "site": "Platform", "url": "https://contoso.sharepoint.com/sites/platform/Dashboards/data.aspx", "tags": ["data", "dashboard"], "summary": "Data Platform dashboard."},
+    {"id": "d28", "title": "Search dashboard", "site": "Platform", "url": "https://contoso.sharepoint.com/sites/platform/Dashboards/search.aspx", "tags": ["search", "dashboard"], "summary": "Search service dashboard."},
+    {"id": "d29", "title": "Auth dashboard", "site": "Platform", "url": "https://contoso.sharepoint.com/sites/platform/Dashboards/auth.aspx", "tags": ["auth", "dashboard"], "summary": "Auth service dashboard."},
+    {"id": "d30", "title": "Engineering org chart", "site": "HR", "url": "https://contoso.sharepoint.com/sites/hr/Docs/orgchart.aspx", "tags": ["org", "people"], "summary": "Engineering reporting lines."}
+  ],
+  "threads": [
+    {"id": "t1", "subject": "INC-2041 postmortem", "participants": ["u1", "u5", "u6"], "snippet": "Payment 5xx incident on 2026-04-15. Root cause: connection pool exhaustion. Resolution: bumped pool size from 50 to 200 and added pool saturation alert."},
+    {"id": "t2", "subject": "INC-2018 postmortem", "participants": ["u1", "u2", "u5"], "snippet": "Payment 502 incident on 2026-03-30. Root cause: upstream Stripe regional outage. Resolution: failover to secondary region."},
+    {"id": "t3", "subject": "Nightly ETL failure 2026-04-22", "participants": ["u3", "u4"], "snippet": "SchemaMismatchError after upstream changed purchase_amount type. Patched mapper and re-ran job."},
+    {"id": "t4", "subject": "Checkout drop rate increase", "participants": ["u7", "u8", "u5"], "snippet": "When payment service is slow, checkout funnel drops. Mitigation: added retry with backoff."},
+    {"id": "t5", "subject": "Quarterly oncall rotation", "participants": ["u5", "u6"], "snippet": "Q2 rotation. Payments primary: Alice. Data Platform primary: Carol. Checkout primary: Grace."},
+    {"id": "t6", "subject": "INC-2001 postmortem", "participants": ["u1", "u2"], "snippet": "Payment latency spike 2026-02-10. Root cause: cold cache after deploy. Resolution: warmup script."},
+    {"id": "t7", "subject": "INC-2009 postmortem", "participants": ["u1", "u5"], "snippet": "Payment PaymentGatewayTimeout 2026-02-22. Root cause: misconfigured timeout. Resolution: aligned timeout with upstream SLA."},
+    {"id": "t8", "subject": "INC-2015 postmortem", "participants": ["u3", "u4"], "snippet": "ETL backfill failure. Root cause: missing partition. Resolution: backfill script."},
+    {"id": "t9", "subject": "INC-2022 postmortem", "participants": ["u7", "u8"], "snippet": "Checkout 500s on mobile. Root cause: stale token. Resolution: mobile token refresh."},
+    {"id": "t10", "subject": "INC-2030 postmortem", "participants": ["u9"], "snippet": "Search p99 spike. Root cause: hot shard. Resolution: shard rebalance."},
+    {"id": "t11", "subject": "INC-2031 postmortem", "participants": ["u10"], "snippet": "Auth login error rate. Root cause: cert rotation. Resolution: hotfix cert."},
+    {"id": "t12", "subject": "Weekly payments standup notes", "participants": ["u1", "u2"], "snippet": "Top risks: pool saturation, Stripe upstream regional issues."},
+    {"id": "t13", "subject": "Weekly data standup notes", "participants": ["u3", "u4"], "snippet": "Top risks: upstream schema changes without notice."},
+    {"id": "t14", "subject": "Weekly checkout standup notes", "participants": ["u7", "u8"], "snippet": "Top risks: payment timeouts hurt funnel."},
+    {"id": "t15", "subject": "Weekly search standup notes", "participants": ["u9"], "snippet": "Top risks: shard hotspots."},
+    {"id": "t16", "subject": "Weekly auth standup notes", "participants": ["u10"], "snippet": "Top risks: cert rotation cadence."},
+    {"id": "t17", "subject": "Q2 OKRs", "participants": ["u5", "u6", "u1", "u3", "u7", "u9", "u10"], "snippet": "Reduce SEV1 incidents by 30 percent."},
+    {"id": "t18", "subject": "Vendor review: Stripe", "participants": ["u1"], "snippet": "Stripe SLA review and contract renewal."},
+    {"id": "t19", "subject": "Vendor review: Datadog", "participants": ["u6"], "snippet": "Datadog renewal and seat audit."},
+    {"id": "t20", "subject": "GDPR audit prep", "participants": ["u5"], "snippet": "Audit prep checklist."},
+    {"id": "t21", "subject": "PCI audit prep", "participants": ["u1", "u5"], "snippet": "Payments PCI evidence collection."},
+    {"id": "t22", "subject": "Hiring update payments", "participants": ["u1"], "snippet": "Hiring two more SREs for payments."},
+    {"id": "t23", "subject": "Hiring update data", "participants": ["u3"], "snippet": "Hiring a data engineer."},
+    {"id": "t24", "subject": "Hiring update checkout", "participants": ["u7"], "snippet": "Backfill for outgoing engineer."},
+    {"id": "t25", "subject": "Postmortem followups Q1", "participants": ["u5", "u6"], "snippet": "Open action items from Q1 RCAs."},
+    {"id": "t26", "subject": "Payment service capacity plan", "participants": ["u1", "u2"], "snippet": "Capacity model for Q3, pool size sweep."},
+    {"id": "t27", "subject": "Data Platform capacity plan", "participants": ["u3"], "snippet": "Storage and compute plan for Q3."},
+    {"id": "t28", "subject": "Checkout AB test plan", "participants": ["u7", "u8"], "snippet": "AB test for retry policy on confirm step."},
+    {"id": "t29", "subject": "Search AB test plan", "participants": ["u9"], "snippet": "AB test for new ranker."},
+    {"id": "t30", "subject": "Auth AB test plan", "participants": ["u10"], "snippet": "AB test for passwordless login."},
+    {"id": "t31", "subject": "INC-2042 postmortem", "participants": ["u1", "u5"], "snippet": "Payment partial outage 2026-04-28. Root cause: deploy rollback bug. Resolution: revert and add rollback test."},
+    {"id": "t32", "subject": "INC-2043 postmortem", "participants": ["u3", "u4"], "snippet": "ETL late arrival. Root cause: upstream batch delay. Resolution: SLA renegotiation."},
+    {"id": "t33", "subject": "INC-2044 postmortem", "participants": ["u7", "u8"], "snippet": "Checkout regression. Root cause: feature flag default flip. Resolution: revert flag."},
+    {"id": "t34", "subject": "INC-2045 postmortem", "participants": ["u9"], "snippet": "Search degradation. Root cause: index corruption. Resolution: rebuild index."},
+    {"id": "t35", "subject": "INC-2046 postmortem", "participants": ["u10"], "snippet": "Auth login latency. Root cause: noisy neighbor. Resolution: isolate workload."},
+    {"id": "t36", "subject": "INC-2047 postmortem", "participants": ["u1", "u2"], "snippet": "Payment intermittent 502 2026-05-05. Root cause: bad gateway routing rule. Resolution: revert rule."},
+    {"id": "t37", "subject": "Weekly sync sre platform", "participants": ["u5", "u6"], "snippet": "Cross-team sync."},
+    {"id": "t38", "subject": "Pager hygiene review", "participants": ["u5"], "snippet": "Audit noisy alerts."},
+    {"id": "t39", "subject": "Pool saturation alert tuning", "participants": ["u1", "u2", "u6"], "snippet": "Tune pool saturation thresholds for payment service."},
+    {"id": "t40", "subject": "Runbook freshness audit", "participants": ["u5", "u6"], "snippet": "Confirm every runbook reviewed in last 90 days."},
+    {"id": "t41", "subject": "Onboarding payments", "participants": ["u1"], "snippet": "New hire onboarding plan."},
+    {"id": "t42", "subject": "Onboarding data", "participants": ["u3"], "snippet": "New hire onboarding plan."},
+    {"id": "t43", "subject": "Onboarding checkout", "participants": ["u7"], "snippet": "New hire onboarding plan."},
+    {"id": "t44", "subject": "Tooling: new dashboards request", "participants": ["u6"], "snippet": "Requests for additional dashboards."},
+    {"id": "t45", "subject": "Tooling: incident management upgrade", "participants": ["u5", "u6"], "snippet": "Evaluate new incident management tools."},
+    {"id": "t46", "subject": "Customer escalation: payment 5xx", "participants": ["u1", "u5"], "snippet": "Customer reported PaymentGatewayTimeout on POST /charge. Sev2."},
+    {"id": "t47", "subject": "Customer escalation: ETL data freshness", "participants": ["u3"], "snippet": "Customer reported stale dashboards due to ETL delay."},
+    {"id": "t48", "subject": "Customer escalation: checkout confirm error", "participants": ["u7", "u8"], "snippet": "Customer reported confirm step error."},
+    {"id": "t49", "subject": "Customer escalation: search relevance", "participants": ["u9"], "snippet": "Customer reported low search relevance."},
+    {"id": "t50", "subject": "Customer escalation: login throttling", "participants": ["u10"], "snippet": "Customer reported login throttle errors."}
+  ]
+}
